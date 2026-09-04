@@ -1,3 +1,5 @@
+using Portfolie.Repository;
+
 namespace Portfolie
 {
     public class Program
@@ -6,8 +8,9 @@ namespace Portfolie
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // Add services to the   container.
             builder.Services.AddRazorPages();
+            builder.Services.AddScoped<IProjectsRepository, ProjectsRepository>();
 
             var app = builder.Build();
 

@@ -7,9 +7,9 @@
 <header class="bgimage">
   <div class="container-fluid">
     <div class="row">
- @*      <div class="bg-black col-lg-12 col-md-12 col-sm-12 col-xs-12">
-        <h5 class ="color-light">I'm a programmer!!!'</h5>
-        <p class="color-light">Browse through this site to explore my projects!</p>
+     @*  <div class="bg-black col-12 text-center">
+        <h5 class ="color-light">Welcome"</h5>
+        <p class="color-light">Browse through this site to explore my projects</p>
         <p><a asp-page="/Projects" class="btn btn-primary btn-large">Projects »</a></p>
       </div> *@
     </div>
@@ -19,8 +19,10 @@
 <section class="shifting-background">
     <div class="container">
         <h1>Welcome</h1>
-        <p>Browse the website to explore my <span class="text-primary-accent">projects</span>            
-            <br />See anything you like? <span class="text-primary-accent">Contact me</span> for a talk about the IT solutions you want for your business</p>        
+        <p>
+            Browse the website to explore my <a class="text-primary-accent" asp-page="/Projects">Projects</a>
+<br />See anything you like? <a href="mailto:r.chmeis@gmail.com">Contact me</a> for a talk about the IT solutions you want for your business
+</p>
     </div>
 </section>
 <section>

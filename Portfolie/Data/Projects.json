@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "Gasolin",
+    "Year": "2026, 1.sem",
+    "Description": "Fokus: Razor pages. En hjemmeside der i tema, skrift og farvevalg afspejler Danmarks ikoniske rockband Gasolin",
+    "Link": "www.gasolin.rachmei.dk",
+    "Image": "~/images/gasolin.png"
+  },
+  {
+    "Name": "Cirkus Luna",
+    "Year": "2026, 1.sem",
+    "Description": "Fokus: Razor pages. 3-Tier architecture. En farverig familevenlig sjov hjemmeside med cirkus-tema. Ukomplet produkt lavet med henblik p\u00E5 at vise relevante kodeblokke",
+    "Link": "www.github.com",
+    "Image": "~/images/gasolin.png"
+  }
+]
