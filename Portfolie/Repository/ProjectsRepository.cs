@@ -68,8 +68,8 @@ namespace Portfolie.Repository
 
         public void AddProjects()
         {
-            Project p1 = new Project("Gasolin", "2026, 1.sem", "Fokus: Razor pages. En hjemmeside der i tema, skrift og farvevalg afspejler Danmarks ikoniske rockband Gasolin","www.gasolin.rachmei.dk", "~/images/gasolin.png");
-            Project p2 = new Project("Cirkus Luna", "2026, 1.sem", "Fokus: Razor pages. 3-Tier architecture. En farverig familevenlig sjov hjemmeside med cirkus-tema. Ukomplet produkt lavet med henblik på at vise relevante kodeblokke", "www.github.com", "~/images/gasolin.png");
+            Project p1 = new Project("Gasolin", "2026, 1.sem", "En hjemmeside der i tema, skrift og farvevalg afspejler Danmarks ikoniske rockband Gasolin","http://www.gasolin.rachmei.dk", "~/images/gasolin.png", "Razor pages. Bootstrap");
+            Project p2 = new Project("Cirkus Luna", "2026, 1.sem", "En farverig familevenlig sjov hjemmeside med cirkus-tema. Ukomplet produkt lavet med henblik på at vise relevante kodeblokke", "www.github.com", "~/images/gasolin.png", "Razor pages. 3-Tier-Architecture");
             _projects.Add(p1);
             _projects.Add(p2);
             SaveFile();

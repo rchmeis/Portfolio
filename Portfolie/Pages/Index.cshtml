@@ -1,4 +1,5 @@
 ﻿@page
+@using Portfolie.Models;
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
@@ -6,42 +7,133 @@
 
 <header class="bgimage">
   <div class="container-fluid">
-    <div class="row">
-     @*  <div class="bg-black col-12 text-center">
-        <h5 class ="color-light">Welcome"</h5>
-        <p class="color-light">Browse through this site to explore my projects</p>
-        <p><a asp-page="/Projects" class="btn btn-primary btn-large">Projects »</a></p>
-      </div> *@
-    </div>
+ @*    <div class="row">
+      <div class="bg-black col-12 text-center">        
+        <p>måske indsæt tags her??</p>
+      </div>
+    </div> *@
   </div>
 </header>
 
 <section class="shifting-background">
-    <div class="container">
-        <h1>Welcome</h1>
-        <p>
-            Browse the website to explore my <a class="text-primary-accent" asp-page="/Projects">Projects</a>
-<br />See anything you like? <a href="mailto:r.chmeis@gmail.com">Contact me</a> for a talk about the IT solutions you want for your business
-</p>
-    </div>
-</section>
-<section>
-    <div class="container"
-        <h1></h1>
-        <p></p>
+    <div id="about"class="container mx-auto px-5" style="max-width:1200px;">        
+        <div class="row">
+            <div class="col-md-8 pe-4">
+                <h1>About</h1>
+                <p>
+                    I am currently a student at Zealand Academy of Business and Technology and I'm learning C#, HTML and CSS. I am very detail oriented and love going into depths with what I learn and work with. Therefore, it gives me satisfaction to keep growing, to create things, solve problems, make things smarter and more efficient
+                </p>
+                <p>
+                    I left my career as a dentist after 7 years in the field because I came to the realization that if I want to reach my full potential, and to thrive in my job, I need to do something that keeps me excited. That's how I can achieve satisfaction and a balanced life with lifelong learning and growing.
+                </p>
+            </div>
+            <div class="col-md-4 responsive-divider">
+                <div class="container d-flex mb-3">
+                    
+                    <div>
+                        <img src="~/images/logo4.png" alt="profile photo" class="round-profile-img rounded-circle" />
+                    </div>    
+                    <div>
+                        <p class="mt-4 accent mb-0 pb-0">Rana Chmeis</p>
+                        <p class="mt-0 pt-0">Open for employment</p>
+                    </div>       
+                </div>
+                <p>
+                    Explore my <a class="links" asp-page="/Projects">Projects</a>
+                </p>
+                <p><a class="links" href="mailto:r.chmeis@gmail.com">Contact me</a> for a talk about the IT solutions you want for your business</p>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="bg-light text-dark py-5">
     <div class="container">       
-        <h2>Hightlighted projects</h2>
-        <p>insert cards here with end-of-the-semester projects. and a button "see more" that leads to the full projects page</p>
+        <h2 class="text-center text-black">Hightlighted projects</h2>
+    
+        <div class="row g-4 justify-content-center mt-3 mb-4">
+            @foreach (Project p in Model._projects)
+            {
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card project-card h-100 border-0 shadow mx-3 mx-sm-0">                   
+                        <div class="card-body d-flex flex-column p-4 position-relative">
+                            <h5 class="card-title fw-bold mb-2 mt-2 text-uppercase border-bottom">@p.Name</h5>
+                         
+                            <div class="d-flex flex-wrap align-items-center gap-2 mt-auto">
+                                @foreach (var tag in (p.Category ?? "Web App").Split('.', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                                {
+                                    <span class="badge badge-gold">@tag</span>
+                                }
+                            </div>
+                        </div>
+                        <a href="@p.Link" target="_blank" rel="noopener" class="btn btn-gold mt-auto fw-semibold">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
     </div>
 </section> 
 
-<section class="bg-navy text-white py-5">
-    <div class="container">
-        <h2>About me</h2>
-        <p>content on light gray background.</p>
-    </div>
+<section class="bg-navy text-white py-5 px-5">
+    <section id="resume" class="container text-white mx-auto px-3 " style="max-width:1000px;">
+        <h2>Resume</h2>
+
+        <div class="resume-container">
+            <!-- Profile -->
+            <section class="profile">
+                <h3>Profile</h3>
+                <p>
+                    Former dentist now a student of tech.<br />Skills: insert tags     
+                </p>
+            </section>
+
+            <!-- Work Experience -->
+            <section class="work-experience ">
+                <h3>Work Experience</h3>
+        
+                <section class="job-item">
+                    <h4 class="position">Dentist</h4>
+                    <p class="organization">Skive Kommunale Tandpleje</p>
+                    <p class="dates-worked">2018-2024</p>
+               
+                        <ul class="list-unstyled">
+                        <li>
+                            <i class="bi bi-chevron-right me-2 accent"></i>
+                            Undersøge, udrede, forebrygge og behandle sygdomme i tænder og kæbeled</li>
+                        <li>
+                            <i class="bi bi-chevron-right me-2 accent"></i>
+                            Formidle viden, skabe tillid og relationer, samt motivere til skabelse og dannelse af nye vaner</li>
+                        <li>
+                            <i class="bi bi-chevron-right me-2 accent"></i>
+                            Bevare overblik i stressede situationer, tage fagligt understøttede beslutninger under pres</li>
+                    </ul>
+                </section>            
+            </section>
+            <!-- end of Work Experience -->
+
+
+            <!-- Education -->
+            <section class="education">
+                <h3>Education</h3>
+           
+                <section class="school-item">
+                    <h4 class="school">Aarhus School Of Dentistry</h4>
+                    <p class="organization"> - Aarhus, Denmark</p>
+                    <p class="degree-field">Cand.Odont, 2018</p>
+                
+                </section>
+                <section class="school-item">
+                    <h4 class="school">Zealand Academy of Business and Technology</h4>
+                    <p class="organization"> - Roskilde, Denmark</p>
+                    <p class="degree-field">Datamatiker, 2020</p>
+                    <p class="degree-field">Currently a student. </p>
+                </section>
+            </section>
+            <!-- end of Education -->
+        </div>
+
+    </section>
+    <!-- end of RESUME -->
 </section>
